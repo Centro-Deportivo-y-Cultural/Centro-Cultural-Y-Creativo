@@ -1,0 +1,13 @@
+{
+  "name": "centro-cultural-y-creativo",
+  "version": "1.0.0",
+  "description": "Sistema integrado de gestion del Centro Cultural y Creativo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

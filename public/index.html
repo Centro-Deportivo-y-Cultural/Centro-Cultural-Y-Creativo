@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Cultural y Creativo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <div>
+            <p class="subtitulo">ESPACIO CULTURAL INTEGRADO</p>
+            <h1>Centro Cultural y Creativo</h1>
+            <p class="descripcion-encabezado">
+                Librería, cafetería y talleres en un mismo lugar.
+            </p>
+        </div>
+
+        <div class="estado-conexion">
+            <span class="punto"></span>
+            <span id="estadoServidor">Conectando...</span>
+        </div>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <section class="bienvenida">
+        <div>
+            <h2>Panel de administración</h2>
+            <p>Gestioná todas las actividades del centro desde un solo lugar.</p>
+        </div>
+
+        <button id="btnActualizar" class="boton-secundario">
+            Actualizar datos
+        </button>
+    </section>
+
+    <section class="estadisticas">
+        <article class="tarjeta-estadistica">
+            <span class="estadistica-icono">📚</span>
+            <div>
+                <p>Libros registrados</p>
+                <h3 id="totalLibros">0</h3>
+            </div>
+        </article>
+
+        <article class="tarjeta-estadistica">
+            <span class="estadistica-icono">☕</span>
+            <div>
+                <p>Productos de cafetería</p>
+                <h3 id="totalCafe">0</h3>
+            </div>
+        </article>
+
+        <article class="tarjeta-estadistica">
+            <span class="estadistica-icono">🎨</span>
+            <div>
+                <p>Talleres registrados</p>
+                <h3 id="totalTalleres">0</h3>
+            </div>
+        </article>
+
+        <article class="tarjeta-estadistica">
+            <span class="estadistica-icono">💰</span>
+            <div>
+                <p>Ingresos cobrados</p>
+                <h3 id="totalIngresos">$0</h3>
+            </div>
+        </article>
+
+        <article class="tarjeta-estadistica">
+            <span class="estadistica-icono">⏳</span>
+            <div>
+                <p>Pagos pendientes</p>
+                <h3 id="totalPendientes">0</h3>
+            </div>
+        </article>
+    </section>
+
+    <section class="seccion">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Alertas de stock</h2>
+                <p>Productos que necesitan reposición.</p>
+            </div>
+        </div>
+
+        <div id="listaAlertas" class="lista-alertas">
+            <p class="mensaje-vacio">Cargando alertas...</p>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Sistemas de gestión</h2>
+                <p>Seleccioná el módulo que querés administrar.</p>
+            </div>
+        </div>
+
+        <nav class="modulos">
+            <button class="tarjeta-modulo activo" data-modulo="libros">
+                <span>📚</span>
+                <strong>Gestión de libros</strong>
+                <small>Administrar catálogo y existencias.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="ventas">
+                <span>🛍️</span>
+                <strong>Ventas de librería</strong>
+                <small>Registrar y consultar ventas.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="stock-cafeteria">
+                <span>☕</span>
+                <strong>Stock de cafetería</strong>
+                <small>Controlar productos y cantidades.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="pedidos">
+                <span>🥐</span>
+                <strong>Pedidos de cafetería</strong>
+                <small>Administrar pedidos de clientes.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="talleres">
+                <span>🎨</span>
+                <strong>Gestión de talleres</strong>
+                <small>Organizar actividades y cupos.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="inscripciones">
+                <span>📝</span>
+                <strong>Inscripciones</strong>
+                <small>Registrar participantes.</small>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="pagos">
+                <span>💳</span>
+                <strong>Gestión de pagos</strong>
+                <small>Controlar cobros y pendientes.</small>
+            </button>
+        </nav>
+    </section>
+
+    <section class="seccion panel-trabajo">
+        <div class="titulo-seccion">
+            <div>
+                <h2 id="tituloModulo">Gestión de libros</h2>
+                <p id="descripcionModulo">Administración del catálogo de libros.</p>
+            </div>
+        </div>
+
+        <div class="area-modulo">
+
+            <div class="formulario-contenedor">
+                <h3 id="tituloFormulario">Agregar nuevo registro</h3>
+
+                <form id="formularioModulo">
+                    <div id="camposFormulario" class="campos-formulario"></div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" class="boton-principal" id="btnGuardar">
+                            Guardar registro
+                        </button>
+
+                        <button type="button" class="boton-secundario" id="btnCancelar" hidden>
+                            Cancelar edición
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tabla-contenedor">
+                <div class="tabla-encabezado">
+                    <h3>Registros del módulo</h3>
+                    <span id="cantidadRegistros">0 registros</span>
+                </div>
+
+                <div class="tabla-scroll">
+                    <table>
+                        <thead id="encabezadoTabla"></thead>
+                        <tbody id="cuerpoTabla">
+                            <tr>
+                                <td class="mensaje-vacio">Seleccioná un módulo para comenzar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="seccion">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Movimientos manuales de stock</h2>
+                <p>Registrá entradas o salidas de libros y productos de cafetería.</p>
+            </div>
+        </div>
+
+        <form id="formularioStock" class="formulario-stock">
+            <div class="campo">
+                <label for="stockModulo">Tipo de producto</label>
+                <select id="stockModulo" required>
+                    <option value="libros">Libros</option>
+                    <option value="stock-cafeteria">Cafetería</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="stockProducto">Producto</label>
+                <select id="stockProducto" required>
+                    <option value="">Seleccioná un producto</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="stockTipo">Movimiento</label>
+                <select id="stockTipo" required>
+                    <option value="ENTRADA">Entrada</option>
+                    <option value="SALIDA">Salida</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="stockCantidad">Cantidad</label>
+                <input id="stockCantidad" type="number" min="1" step="1" required>
+            </div>
+
+            <div class="campo">
+                <label for="stockDetalle">Detalle</label>
+                <input id="stockDetalle" type="text" placeholder="Motivo del movimiento">
+            </div>
+
+            <button type="submit" class="boton-principal">
+                Registrar movimiento
+            </button>
+        </form>
+    </section>
+
+    <section class="seccion">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Historial de movimientos de stock</h2>
+                <p>Registro de entradas y salidas de productos.</p>
+            </div>
+        </div>
+
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Módulo</th>
+                        <th>Movimiento</th>
+                        <th>Cantidad</th>
+                        <th>Detalle</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cuerpoMovimientos">
+                    <tr>
+                        <td colspan="6" class="mensaje-vacio">Cargando movimientos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Centro Cultural y Creativo | Sistema Integral de Gestión</p>
+    <small>Proyecto académico PDISC - Segundo semestre</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
